@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as CalendarRouteImport } from './routes/calendar'
+import { Route as NowShowingRouteImport } from './routes/now-showing'
 import { Route as OttRouteImport } from './routes/ott'
 
 const IndexRoute = IndexRouteImport.update({
@@ -23,6 +24,11 @@ const CalendarRoute = CalendarRouteImport.update({
   path: '/calendar',
   getParentRoute: () => rootRouteImport,
 } as any)
+const NowShowingRoute = NowShowingRouteImport.update({
+  id: '/now-showing',
+  path: '/now-showing',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const OttRoute = OttRouteImport.update({
   id: '/ott',
   path: '/ott',
@@ -32,30 +38,34 @@ const OttRoute = OttRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/calendar': typeof CalendarRoute
+  '/now-showing': typeof NowShowingRoute
   '/ott': typeof OttRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/calendar': typeof CalendarRoute
+  '/now-showing': typeof NowShowingRoute
   '/ott': typeof OttRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/calendar': typeof CalendarRoute
+  '/now-showing': typeof NowShowingRoute
   '/ott': typeof OttRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/calendar' | '/ott'
+  fullPaths: '/' | '/calendar' | '/now-showing' | '/ott'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/calendar' | '/ott'
-  id: '__root__' | '/' | '/calendar' | '/ott'
+  to: '/' | '/calendar' | '/now-showing' | '/ott'
+  id: '__root__' | '/' | '/calendar' | '/now-showing' | '/ott'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CalendarRoute: typeof CalendarRoute
+  NowShowingRoute: typeof NowShowingRoute
   OttRoute: typeof OttRoute
 }
 
@@ -75,6 +85,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CalendarRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/now-showing': {
+      id: '/now-showing'
+      path: '/now-showing'
+      fullPath: '/now-showing'
+      preLoaderRoute: typeof NowShowingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/ott': {
       id: '/ott'
       path: '/ott'
@@ -88,6 +105,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CalendarRoute: CalendarRoute,
+  NowShowingRoute: NowShowingRoute,
   OttRoute: OttRoute,
 }
 export const routeTree = rootRouteImport

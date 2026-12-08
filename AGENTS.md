@@ -34,3 +34,6 @@ use the editor.
 - OTT releases use src/lib/ott-sample.ts until the OTT release API exists; swap the source there.
 - Calendar view/date/city/platform live in URL search params, all optional with defaults in the component.
 - Posters go through components/Poster.tsx, which falls back to a title card when PVR images fail to load.
+- Announcements use the public API through the existing server-function boundary and an infinite query; article publication timestamps never substitute for streaming dates.
+- The news homepage and its header use a scoped light token theme; theatre and calendar pages retain their existing dark theme.
+- Theatre listings live at /now-showing so the homepage can remain a news feed without removing city-wise browsing.

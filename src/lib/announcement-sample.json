@@ -1,0 +1,48 @@
+{
+  "count": 1,
+  "data": [
+    {
+      "id": "11111111-1111-4111-8111-111111111111",
+      "title": "Example Film OTT release date announced on Netflix",
+      "source_url": "https://publisher.example/article",
+      "published_at": "2026-12-01T08:00:00.000Z",
+      "source_name": "Example News",
+      "publisher": "Example Publisher",
+      "duplicate_count": 1,
+      "image_url": "https://publisher.example/image.jpg",
+      "ai": {
+        "status": "done",
+        "isOtt": true,
+        "category": "ott_release_date",
+        "summary": "A test summary for the internal Reelcast article page.",
+        "titles": [
+          {
+            "title": "Example Film",
+            "kind": "movie",
+            "platform": {
+              "slug": "netflix-india",
+              "name": "Netflix"
+            },
+            "platformText": "Netflix",
+            "releaseDate": "2026-12-05",
+            "dateText": null,
+            "languages": ["Telugu"]
+          }
+        ],
+        "actors": [
+          {
+            "tmdbId": 12345,
+            "name": "Actor Name",
+            "mentionName": "Actor Name",
+            "profilePath": "/abc123.jpg",
+            "confidence": 0.96
+          }
+        ],
+        "provider": "openai_compat",
+        "model": "deepseek-v4.1-flash-free",
+        "modelName": "DeepSeek V4.1 Flash",
+        "analyzedAt": "2026-12-01T08:10:00.000Z"
+      }
+    }
+  ]
+}

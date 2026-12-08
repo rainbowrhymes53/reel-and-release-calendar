@@ -2,8 +2,36 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { apiGet } from "./movies.server";
 import type { City, Film, ListResult } from "./movies.types";
+import type { AnnouncementsResult } from "./announcements";
+import sampleAnnouncements from "./announcement-sample.json";
 
 const FALLBACK_ERROR = "Movie listings are unavailable right now. Please try again shortly.";
+
+export const getAnnouncements = createServerFn({ method: "GET" })
+  .inputValidator((input) =>
+    z
+      .object({
+        q: z.string().max(200).default(""),
+        offset: z.number().int().min(0).default(0),
+      })
+      .parse(input),
+  )
+  .handler(async ({ data }): Promise<AnnouncementsResult> => {
+    try {
+      const params = new URLSearchParams({ limit: "51", offset: String(data.offset) });
+      if (data.q) params.set("q", data.q);
+      return await apiGet<AnnouncementsResult>(`/api/v1/announcements?${params}`);
+    } catch (error) {
+      console.error("Announcements feed unavailable", error);
+      return {
+        count: 0,
+        data: data.offset === 0 && !data.q ? sampleAnnouncements.data : [],
+        sample: true,
+        error:
+          "Live stories are unavailable. Showing the supplied example, not current news. Please try refreshing.",
+      };
+    }
+  });
 
 export const getCities = createServerFn({ method: "GET" }).handler(
   async (): Promise<ListResult<City>> => {
